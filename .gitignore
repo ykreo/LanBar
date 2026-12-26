@@ -44,3 +44,4 @@ fastlane/test_output
 # Другие временные файлы
 *.swp
 *~
+dist/
