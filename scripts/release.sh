@@ -4,7 +4,7 @@ set -euo pipefail
 cd "$(dirname "$0")/.."
 rm -rf dist build
 xcodebuild -project LanBar.xcodeproj -scheme LanBar -configuration Release -derivedDataPath build \
-  ARCHS="arm64 x86_64" ONLY_ACTIVE_ARCH=NO CODE_SIGN_IDENTITY=- -quiet build
+  ARCHS="arm64 x86_64" ONLY_ACTIVE_ARCH=NO CODE_SIGN_IDENTITY=- CODE_SIGN_INJECT_BASE_ENTITLEMENTS=NO -quiet build
 mkdir -p dist/dmg
 ditto build/Build/Products/Release/LanBar.app dist/dmg/LanBar.app
 codesign --verify --deep --strict dist/dmg/LanBar.app
