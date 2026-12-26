@@ -3,8 +3,8 @@ import Network
 
 public enum Reachability {
     /// Порты для проверки компьютеров, которые не отвечают на ping (Windows по умолчанию его блокирует):
-    /// общий доступ к файлам, удалённый рабочий стол, SSH.
-    static let fallbackPorts: [UInt16] = [445, 3389, 22]
+    /// служба RPC, обнаружение устройств, общий доступ к файлам, удалённый рабочий стол, SSH.
+    static let fallbackPorts: [UInt16] = [135, 5357, 445, 3389, 22]
 
     /// Задержка в миллисекундах или nil, если устройство не отвечает.
     public static func check(_ host: String, tcpFallback: Bool = true) async -> Double? {
