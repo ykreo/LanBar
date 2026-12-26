@@ -13,44 +13,18 @@ struct AppSettings: Codable, Equatable {
     var launchAtLogin: Bool
     var hideDockIcon: Bool
     var backgroundCheckInterval: TimeInterval
-    
-    // НОВОЕ: Настройка для управления автообновлениями
     var checkForUpdatesAutomatically: Bool
 
-    /// Создает настройки по умолчанию для первого запуска.
+    /// Создает пустые настройки по умолчанию, чтобы направить пользователя на самостоятельную конфигурацию.
     static func defaultSettings() -> AppSettings {
-        let exampleRouter = Device(
-            name: "Роутер",
-            host: "192.168.1.1",
-            user: "root",
-            icon: "wifi.router",
-            actions: [
-                CustomAction(name: "Перезагрузить", command: "reboot", icon: "restart", displayCondition: .ifOnline)
-            ],
-            sortOrder: 0
-        )
-        
-        let examplePC = Device(
-            name: "Мой ПК",
-            host: "192.168.1.243",
-            user: "ykreo",
-            icon: "desktopcomputer",
-            actions: [
-                CustomAction(name: "Включить", command: "/usr/bin/etherwake -i br-lan 74:D0:2B:96:27:AF", icon: "power", displayCondition: .ifOffline),
-                CustomAction(name: "Перезагрузка", command: "sudo reboot", icon: "restart", displayCondition: .ifOnline),
-                CustomAction(name: "Выключение", command: "sudo shutdown -h now", icon: "power.dotted", displayCondition: .ifOnline)
-            ],
-            sortOrder: 1
-        )
-        
         return AppSettings(
-            devices: [exampleRouter, examplePC],
-            sshKeyPath: NSHomeDirectory() + "/.ssh/id_ed25519",
+            devices: [], // Устройства по умолчанию пустые
+            sshKeyPath: "", // Путь к ключу должен быть установлен пользователем вручную для большей безопасности
             checkHost: "1.1.1.1",
             launchAtLogin: false,
             hideDockIcon: false,
             backgroundCheckInterval: 60.0,
-            checkForUpdatesAutomatically: true // Включаем по умолчанию
+            checkForUpdatesAutomatically: true
         )
     }
 }
